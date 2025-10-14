@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>run.legal - Πακέτα Υπηρεσιών</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            color: white;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+        }
+
+        .card-header {
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .plan-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .plan-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .plan-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .feature-table th {
+            background: #f8f9fa;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #555;
+            border-bottom: 2px solid #e0e0e0;
+            font-size: 0.9rem;
+        }
+
+        .feature-table td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #f0f0f0;
+            vertical-align: top;
+        }
+
+        .feature-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .feature-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .feature-desc {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .status {
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        .status-icon {
+            display: inline-block;
+        }
+
+        .included {
+            color: #22c55e;
+        }
+
+        .coming-soon {
+            color: #f59e0b;
+        }
+
+        .highlight-row {
+            background: #fefce8;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .badge-premium {
+            background: #667eea;
+            color: white;
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, #667eea, transparent);
+            margin: 30px 0;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .tagline {
+                font-size: 1.1rem;
+            }
+
+            .pricing-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 25px;
+            }
+
+            .plan-title {
+                font-size: 1.5rem;
+            }
+
+            .feature-table {
+                font-size: 0.9rem;
+            }
+
+            .feature-table th,
+            .feature-table td {
+                padding: 10px 8px;
+            }
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            color: white;
+            opacity: 0.9;
+        }
+
+        .legend {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 40px;
+            color: white;
+        }
+
+        .legend-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .legend-item {
+            display: inline-block;
+            margin-right: 25px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>run.legal</h1>
+            <p class="tagline">Επαγγελματική Διαχείριση Νομικών Υποθέσεων</p>
+        </header>
+
+        <div class="pricing-cards">
+            <!-- Basic Plan -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="plan-icon">⚖️</div>
+                    <h2 class="plan-title">Ειδοποιήσεις</h2>
+                    <p class="plan-subtitle">Basic Plan</p>
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title">📁 Υποθέσεις & Διαχείριση</h3>
+                    <table class="feature-table">
+                        <thead>
+                            <tr>
+                                <th>Λειτουργία</th>
+                                <th>Περιγραφή</th>
+                                <th style="width: 80px; text-align: center;">Κατάσταση</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="feature-name">Υποθέσεις εντός & εκτός δικαστηρίου</td>
+                                <td class="feature-desc">Παρακολούθηση όλων των υποθέσεων</td>
+                                <td class="status"><span class="status-icon included">✅</span></td>
+                            </tr>
+                            <tr>
+                                <td class="feature-name">Προθεσμίες</td>
+                                <td class="feature-desc">Αυτόματος υπολογισμός και ειδοποιήσεις προθεσμιών</td>
+                                <td class="status"><span class="status-icon included">✅</span></td>
+                            </tr>
+                            <tr>
+                                <td class="feature-name">Πελατολόγιο</td>
+                                <td class="feature-desc">Διαχείριση πελατών και φακέλων</td>
+                                <td class="status"><span class="status-icon included">✅</span></td>
+                            </tr>
+                            <tr>
+                                <td class="feature-name">Επαφές</td>
+                                <td class="feature-desc">Κατάλογος συνεργατών και επαφών</td>
+                                <td class="status"><span class="status-icon included">✅</span></td>
+                            </tr>
+                            <tr>
+                                <td class="feature-name">Ημερολόγιο</td>
+                                <td class="feature-desc">Εμφάνιση δικασίμων και προθεσμιών</td>
+                                <td class="status"><span class="status-icon included">✅</span></td>
+                            </tr>
+                            <tr>
+                                <td class="feature-name">Συσχέτιση υποθέσεων</td>
+                                <td class="feature-desc">Διασύνδεση σχετικών υποθέσεων</td>
+                                <td class="status"><span class="status-icon included">✅</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="section">
+                    <h3 class="section-title">🔔 Αυτόματες Ειδοποιήσεις</h3>
+                    <table class="feature-table">
+                        <thead>
+                            <tr>
+                                <th>Τύπος</th>
+                                <th>Πηγή</th>
+                                <th>Περιγραφή</th>
+                                <th style="width: 80px; text-align: center;">Κατάσταση</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="feature-name">Αστικά</td>
+                                <td class="feature-desc">solon</td>
+                                <td class="feature-desc">Αυτόματες ειδοποιήσεις για αστικές υποθέσεις</td>
+                                <td class="status"><span class="status-icon included">✅</span></td>
+                            </tr>
+                            <tr>
+                                <td class="feature-name">Διοικητικά</td>
+                                <td class="feature-desc">adjustice</td>
+                                <td class="feature-desc">Αυτόματες ειδοποιήσεις για διοικητικά</td>
+                                <td class="status"><span class="status-icon included">✅</span></td>
+                            </tr>
+                            <tr>
+                                <td class="feature-name">Ποινικά</td>
+                                <td class="feature-desc">olomeleia</td>
+                                <td class="feature-desc">Αυτόματες ειδοποιήσεις για ποινικά</td>
+                                <td class="status"><span class="status-icon included">✅</span></td>
+                            </tr>
+                            <tr>
+                                <td class="feature-name">Κτηματολόγιο / Υποβολή πράξεων</td>
+                                <td class="feature-desc">ktimatologio.gov.gr</td>
+                                <td class="feature-desc">Ενημερώσεις για έκδοση πράξεων</td>
+                                <td class="status"><span class="status-icon included">✅</span></td>
+                            </tr>
+                            <tr>
+                                <td class="feature-name">Κτηματολόγιο / Πιστοποιητικά</td>
+                                <td class="feature-desc">ktimanet.gr</td>
+                                <td class="feature-desc">Ενημερώσεις για έκδοση πιστοποιητικών</td>
+                                <td class="status"><span class="status-icon coming-soon">⏳</span></td>
+                            </tr>
+                            <tr>
+                                <td class="feature-name">Πιστοποιητικά</td>
+                                <td class="feature-desc">solon</td>
+                                <td class="feature-desc">Ενημερώσεις για έκδοση πιστοποιητικών</td>
+                                <td class="status"><span class="status-icon included">✅</span></td>
+                            </tr>
+                            <tr>
+                                <td class="feature-name">e-Auctions</td>
+                                <td class="feature-desc">eauction.gr</td>
+                                <td class="feature-desc">Παρακολούθηση δημοπρασιών</td>
+                                <td class="status"><span class="status-icon coming-soon">⏳⏳</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Plus Plan -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="plan-icon">🧭</div>
+                    <h2 class="plan-title">Οργάνωση <span class="badge badge-premium">PREMIUM</span></h2>
+                    <p class="plan-subtitle">Plus Plan</p>
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title">✨ Προηγμένες Λειτουργίες</h3>
+                    <table class="feature-table">
+                        <thead>
+                            <tr>
+                                <th>Λειτουργία</th>
+                                <th>Περιγραφή</th>
+                                <th style="width: 80px; text-align: center;">Κατάσταση</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="feature-name">Εκκρεμότητες</td>
+                                <td class="feature-desc">Διαχείριση εκκρεμών εργασιών</td>
+                                <td class="status"><span class="status-icon included">✅</span></td>
+                            </tr>
+                            <tr>
+                                <td class="feature-name">Ειδοποιήσεις</td>
+                                <td class="feature-desc">Ειδοποιήσεις για εκκρεμότητες και επικείμενα δικαστήρια</td>
+                                <td class="status"><span class="status-icon included">✅</span></td>
+                            </tr>
+                            <tr>
+                                <td class="feature-name">Ειδοποιήσεις την ημέρα δικαστηρίου</td>
+                                <td class="feature-desc">Ό,τι χρειάζεσαι κάθε πρωί την ημέρα της δίκης</td>
+                                <td class="status"><span class="status-icon coming-soon">⏳</span></td>
+                            </tr>
+                            <tr class="highlight-row">
+                                <td class="feature-name">Με μια ματιά</td>
+                                <td class="feature-desc">Οργανώνεις τη δουλειά της ημέρας. Προθεσμίες, εκκρεμότητες και ειδοποιήσεις μαζί</td>
+                                <td class="status"><span class="status-icon coming-soon">⏳⏳</span></td>
+                            </tr>
+                            <tr>
+                                <td class="feature-name">Συγχρονισμός με calendar</td>
+                                <td class="feature-desc">Διασύνδεση με προσωπικό ημερολόγιο</td>
+                                <td class="status"><span class="status-icon coming-soon">⏳</span></td>
+                            </tr>
+                            <tr>
+                                <td class="feature-name">Έσοδα / Έξοδα</td>
+                                <td class="feature-desc">Παρακολούθηση οικονομικών στοιχείων</td>
+                                <td class="status"><span class="status-icon coming-soon">⏳</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="section" style="background: #f0f9ff; padding: 20px; border-radius: 10px; margin-top: 30px;">
+                    <p style="text-align: center; color: #0369a1; font-weight: 600; font-size: 1.1rem;">
+                        ℹ️ Το Plus Plan περιλαμβάνει όλες τις λειτουργίες του Basic Plan
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="legend">
+            <div class="legend-title">Υπόμνημα Κατάστασης Λειτουργιών</div>
+            <div>
+                <span class="legend-item"><span style="font-size: 1.2rem;">✅</span> Διαθέσιμο</span>
+                <span class="legend-item"><span style="font-size: 1.2rem;">⏳</span> Σύντομα διαθέσιμο</span>
+                <span class="legend-item"><span style="font-size: 1.2rem;">⏳⏳</span> Υπό ανάπτυξη</span>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>&copy; 2025 run.legal - Επαγγελματική Διαχείριση Νομικών Υποθέσεων</p>
+        </footer>
+    </div>
+</body>
+</html>
