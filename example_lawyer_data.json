@@ -1,0 +1,101 @@
+[
+  {
+    "url": "https://www.lawspot.gr/lawyer/example-1",
+    "name": "Μαρία Παπαδοπούλου",
+    "phone": ["+30 210 3456789", "+30 6912345678"],
+    "email": "m.papadopoulou@lawfirm.gr",
+    "website": "https://www.papadopoulou-law.gr",
+    "social_networks": {
+      "linkedin": "https://www.linkedin.com/in/maria-papadopoulou",
+      "facebook": "https://www.facebook.com/papadopoulou.law"
+    },
+    "specializations": [
+      "Ποινικό Δίκαιο",
+      "Οικογενειακό Δίκαιο",
+      "Εργατικό Δίκαιο"
+    ],
+    "address": "Πανεπιστημίου 25, 3ος όροφος",
+    "city": "Αθήνα",
+    "bar_registration": "ΔΣΑ #12345",
+    "description": "Δικηγόρος με 15ετή εμπειρία σε ποινικές και οικογενειακές υποθέσεις. Πτυχιούχος Νομικής Σχολής Αθηνών με μεταπτυχιακό στο Ποινικό Δίκαιο."
+  },
+  {
+    "url": "https://www.lawspot.gr/lawyer/example-2",
+    "name": "Γεώργιος Νικολάου",
+    "phone": ["+30 210 7654321"],
+    "email": "g.nikolaou@legal-services.gr",
+    "website": "https://www.nikolaou-law.gr",
+    "social_networks": {
+      "linkedin": "https://www.linkedin.com/in/georgios-nikolaou"
+    },
+    "specializations": [
+      "Εμπορικό Δίκαιο",
+      "Εταιρικό Δίκαιο",
+      "Φορολογικό Δίκαιο"
+    ],
+    "address": "Βασιλίσσης Σοφίας 10",
+    "city": "Αθήνα",
+    "bar_registration": "ΔΣΑ #67890",
+    "description": "Εξειδίκευση σε εταιρικές συναλλαγές και φορολογικό δίκαιο. Συνεργασία με διεθνείς εταιρείες."
+  },
+  {
+    "url": "https://www.lawspot.gr/lawyer/example-3",
+    "name": "Ελένη Κωνσταντίνου",
+    "phone": ["+30 2310 123456", "+30 6987654321"],
+    "email": "e.konstantinou@lawyers.gr",
+    "website": null,
+    "social_networks": {
+      "facebook": "https://www.facebook.com/konstantinou.legal"
+    },
+    "specializations": [
+      "Αστικό Δίκαιο",
+      "Ενοχικό Δίκαιο",
+      "Κληρονομικό Δίκαιο"
+    ],
+    "address": "Τσιμισκή 45",
+    "city": "Θεσσαλονίκη",
+    "bar_registration": "ΔΣΘ #11111",
+    "description": "Δικηγόρος με εξειδίκευση στο αστικό δίκαιο και κληρονομικές διαφορές. Δραστηριοποιείται στη Θεσσαλονίκη από το 2010."
+  },
+  {
+    "url": "https://www.lawspot.gr/lawyer/example-4",
+    "name": "Δημήτριος Αθανασίου",
+    "phone": ["+30 2610 987654"],
+    "email": "d.athanasiou@law-office.gr",
+    "website": "https://www.athanasiou-lawoffice.gr",
+    "social_networks": {
+      "linkedin": "https://www.linkedin.com/in/dimitrios-athanasiou",
+      "twitter": "https://twitter.com/athanasioulas"
+    },
+    "specializations": [
+      "Διοικητικό Δίκαιο",
+      "Δημόσιες Συμβάσεις",
+      "Περιβαλλοντικό Δίκαιο"
+    ],
+    "address": "Κορίνθου 12",
+    "city": "Πάτρα",
+    "bar_registration": "ΔΣΠ #22222",
+    "description": "Εξειδίκευση σε διοικητικές διαφορές και δημόσιες συμβάσεις. Πολυετής εμπειρία σε περιβαλλοντικές υποθέσεις."
+  },
+  {
+    "url": "https://www.lawspot.gr/lawyer/example-5",
+    "name": "Σοφία Παπαγεωργίου",
+    "phone": ["+30 210 5555555", "+30 6944444444"],
+    "email": "s.papageorgiou@legal-experts.gr",
+    "website": "https://www.papageorgiou-law.gr",
+    "social_networks": {
+      "linkedin": "https://www.linkedin.com/in/sofia-papageorgiou",
+      "facebook": "https://www.facebook.com/sofialaw",
+      "instagram": "https://www.instagram.com/papageorgiou_law"
+    },
+    "specializations": [
+      "Πνευματική Ιδιοκτησία",
+      "Δίκαιο Τεχνολογίας",
+      "Προστασία Προσωπικών Δεδομένων (GDPR)"
+    ],
+    "address": "Σολωμού 18, 2ος όροφος",
+    "city": "Αθήνα",
+    "bar_registration": "ΔΣΑ #33333",
+    "description": "Νομικός σύμβουλος με ειδίκευση στο δίκαιο τεχνολογίας και GDPR. Συνεργασία με startups και tech companies."
+  }
+]
