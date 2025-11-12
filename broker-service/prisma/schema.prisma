@@ -1,0 +1,84 @@
+// Prisma Schema for Credential Broker Service
+// Implements spec section 4: Data Model (Application DB)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AccountStatus {
+  active
+  revoked
+  errored
+}
+
+enum AuditAction {
+  requested
+  connected
+  used
+  rotated
+  revoked
+  failed_use
+}
+
+enum Actor {
+  user
+  system
+  admin
+}
+
+enum AuditResult {
+  success
+  failure
+}
+
+// Table: external_accounts
+// Stores metadata about external credentials (not the actual credentials)
+model ExternalAccount {
+  id                String         @id @default(uuid()) @db.Uuid
+  userId            String         @map("user_id") @db.Uuid
+  provider          String         @db.VarChar(255)
+  username          String?        @db.VarChar(255)
+  kvSecretId        String         @map("kv_secret_id") @db.Text // AKV Secret name or full identifier
+  kvVersion         String         @map("kv_version") @db.VarChar(255) // Last known secret version
+  status            AccountStatus  @default(active)
+  lastValidatedAt   DateTime?      @map("last_validated_at") @db.Timestamptz(6)
+  createdAt         DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  // Relations
+  auditLogs         ExternalAccountAudit[]
+
+  @@index([userId])
+  @@index([provider])
+  @@index([status])
+  @@map("external_accounts")
+}
+
+// Table: external_account_audit (append-only)
+// Audit trail for all operations on external accounts
+model ExternalAccountAudit {
+  id                  String            @id @default(uuid()) @db.Uuid
+  externalAccountId   String            @map("external_account_id") @db.Uuid
+  action              AuditAction
+  actor               Actor
+  reasonCode          String            @map("reason_code") @db.VarChar(255)
+  reasonDetail        String?           @map("reason_detail") @db.Text
+  correlationId       String            @map("correlation_id") @db.VarChar(255)
+  ts                  DateTime          @default(now()) @db.Timestamptz(6)
+  result              AuditResult
+  errorMessage        String?           @map("error_message") @db.Text
+
+  // Relations
+  externalAccount     ExternalAccount   @relation(fields: [externalAccountId], references: [id], onDelete: Cascade)
+
+  @@index([externalAccountId])
+  @@index([action])
+  @@index([ts])
+  @@index([correlationId])
+  @@map("external_account_audit")
+}
